@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TUF to GitHub settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <h1>TUF to GitHub</h1>
+  <form id="form">
+    <label>GitHub username
+      <input type="text" id="owner" required autocomplete="off" spellcheck="false">
+    </label>
+    <label>Repository name <small>(or paste the repo URL)</small>
+      <input type="text" id="repo" required autocomplete="off" spellcheck="false">
+    </label>
+    <label>Personal access token <small>(fine-grained, Contents: Read and write)</small>
+      <input type="password" id="token" required autocomplete="off">
+    </label>
+    <label>Branch <small>(blank = the repo's default)</small>
+      <input type="text" id="branch" autocomplete="off" spellcheck="false">
+    </label>
+    <label>Folder inside the repo <small>(optional, e.g. DSA)</small>
+      <input type="text" id="folder" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="check"><input type="checkbox" id="onlyAccepted"> Push only Accepted submissions</label>
+    <button type="submit">Save and test</button>
+    <p id="status" role="status"></p>
+  </form>
+  <script src="options.js"></script>
+</body>
+</html>

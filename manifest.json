@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "TUF to GitHub",
+  "version": "1.0.0",
+  "description": "Pushes your takeUforward submissions (question + solution) to your GitHub repo.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://takeuforward.org/*", "https://api.github.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": ["https://takeuforward.org/*"],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://takeuforward.org/*"],
+      "js": ["problem.js", "bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": { "default_title": "TUF to GitHub", "default_popup": "popup.html" },
+  "options_page": "options.html"
+}
